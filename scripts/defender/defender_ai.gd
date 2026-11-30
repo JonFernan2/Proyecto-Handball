@@ -11,12 +11,19 @@ class_name DefenderAI
 @export var goal_center_z: float = -9.0
 @export var max_lateral_reach: float = 2.3
 @export var move_speed: float = 3.2
+## Tiempo que tarda el defensor en "leer" un cambio de dirección del
+## atacante. Durante ese tiempo sigue yendo hacia donde estaba apuntando
+## antes del movimiento, lo que deja una ventana real si el jugador
+## cambia de ritmo o finta en vez de moverse siempre parejo.
+@export var reaction_lag: float = 0.35
 
 @onready var player: Node3D = get_node(player_path) as Node3D
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
+var _perceived_target_x: float = 0.0
 
 func _ready() -> void:
 	global_position.z = defense_line_z
+	_perceived_target_x = global_position.x
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -25,8 +32,11 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 
 	if is_instance_valid(player):
-		var target_x: float = _shooting_lane_x_at_defense_line()
-		var to_target: float = target_x - global_position.x
+		var true_target_x: float = _shooting_lane_x_at_defense_line()
+		var lag_weight: float = clamp(delta / reaction_lag, 0.0, 1.0)
+		_perceived_target_x = lerp(_perceived_target_x, true_target_x, lag_weight)
+
+		var to_target: float = _perceived_target_x - global_position.x
 		var step: float = move_speed * delta
 		if absf(to_target) <= step:
 			velocity.x = to_target / delta if delta > 0.0 else 0.0

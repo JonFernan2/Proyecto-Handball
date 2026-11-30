@@ -55,6 +55,9 @@ alcance máximo), sin necesitar animación compleja todavía.
 Incluye:
 - Movimiento en tercera persona con cámara orientable por mouse.
 - Carga y liberación del lanzamiento con penalización por sobrecarga.
+- Defensor que se posiciona para tapar el ángulo de tiro, sin perseguir
+  al jugador: obliga a moverse lateralmente para abrir un hueco antes de
+  lanzar (`DefenderAI`, en la línea de 6 metros).
 - Portero con IA reactiva basada en predicción física.
 - Detección de gol mediante sensor en la portería.
 - Sesión de 10 intentos con marcador y resumen final de precisión.
@@ -67,9 +70,11 @@ No incluye (fuera de alcance deliberado):
 
 ## Próximos hitos sugeridos
 
-1. Reemplazar geometría placeholder por modelos y animaciones reales
-   (requiere decidir pipeline de arte: comprado, encargado o generado).
-2. Partido 1 contra 1 con defensor, para validar el regate y el pase.
+1. Reemplazar geometría placeholder por modelos humanoides estilizados
+   (paquetes 3D de uso libre), y más adelante evaluar un pipeline de arte
+   realista (comprado o encargado) como decisión aparte de presupuesto.
+2. Mecánicas de regate contra el defensor (fintas, cambios de ritmo) y
+   pase a un segundo jugador.
 3. Partido completo 7 contra 7 con IA de equipo y reglamento.
 4. Modos: carrera individual, torneo, multijugador local.
 

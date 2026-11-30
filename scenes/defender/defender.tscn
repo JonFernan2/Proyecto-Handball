@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/defender/defender_ai.gd" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="1"]
+radius = 0.42
+height = 1.9
+
+[sub_resource type="CapsuleMesh" id="2"]
+radius = 0.42
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="3"]
+albedo_color = Color(0.15, 0.6, 0.25, 1)
+
+[node name="Defender" type="CharacterBody3D" groups=["defender"]]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("1")
+
+[node name="MeshVisual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("2")
+surface_material_override/0 = SubResource("3")

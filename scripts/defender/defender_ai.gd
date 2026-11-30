@@ -30,6 +30,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * delta
 	else:
 		velocity.y = 0.0
+	velocity.z = 0.0
 
 	if is_instance_valid(player):
 		var true_target_x: float = _shooting_lane_x_at_defense_line()
@@ -44,6 +45,14 @@ func _physics_process(delta: float) -> void:
 			velocity.x = signf(to_target) * move_speed
 
 	move_and_slide()
+
+	# El jugador puede empujarlo al chocar contra su colisión. No debe
+	# desplazarse de la línea de 6 metros por ningún motivo que no sea
+	# el cálculo de arriba, así que se fija sin excepción cada cuadro.
+	global_position.z = defense_line_z
+	if global_position.y < 0.0:
+		global_position.y = 0.0
+		velocity.y = 0.0
 
 ## Dónde cruza la línea jugador-centro de portería el plano de defensa,
 ## acotado al ancho que el defensor puede cubrir realmente.

@@ -98,7 +98,7 @@ func _process_shot_charge(delta: float) -> void:
 
 	if _is_charging:
 		_charge_time += delta
-		var power := clamp(_charge_time / shot_profile.charge_time_to_full, 0.0, 1.0)
+		var power: float = clamp(_charge_time / shot_profile.charge_time_to_full, 0.0, 1.0)
 		shot_charge_updated.emit(power)
 
 		if Input.is_action_just_released("charge_shot"):

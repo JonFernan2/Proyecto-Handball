@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu/main_menu.gd" id="1"]
+
+[node name="MainMenu" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.08, 0.12, 1)
+
+[node name="Panel" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer"]
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 48
+text = "LÍNEA 9"
+
+[node name="Subtitle" type="Label" parent="Panel/VBoxContainer"]
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "Demo: lanzamientos a portería"
+
+[node name="Spacer" type="Control" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 24)
+
+[node name="PlayButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+text = "Jugar"
+
+[node name="QuitButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+text = "Salir"

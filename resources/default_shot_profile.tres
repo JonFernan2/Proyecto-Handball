@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShotProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/shot_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+charge_time_to_full = 1.0
+min_speed = 8.0
+max_speed = 22.0
+loft_min_deg = -5.0
+loft_max_deg = 40.0
+sweet_spot_start = 0.85
+overcharge_jitter_per_second = 0.35
+base_jitter_deg = 1.5

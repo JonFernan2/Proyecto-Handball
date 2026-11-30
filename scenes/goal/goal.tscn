@@ -1,0 +1,74 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/goal/goal_sensor.gd" id="1"]
+
+[sub_resource type="BoxMesh" id="1"]
+size = Vector3(0.08, 2.0, 0.08)
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(0.08, 2.0, 0.08)
+
+[sub_resource type="BoxMesh" id="3"]
+size = Vector3(3.08, 0.08, 0.08)
+
+[sub_resource type="BoxShape3D" id="4"]
+size = Vector3(3.08, 0.08, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="5"]
+albedo_color = Color(0.95, 0.95, 0.95, 1)
+
+[sub_resource type="BoxMesh" id="6"]
+size = Vector3(3.0, 2.0, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="7"]
+albedo_color = Color(0.1, 0.1, 0.1, 0.35)
+transparency = 1
+
+[sub_resource type="BoxShape3D" id="8"]
+size = Vector3(2.8, 1.9, 0.4)
+
+[node name="Goal" type="Node3D"]
+
+[node name="LeftPost" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.0, 0)
+
+[node name="MeshVisual" type="MeshInstance3D" parent="LeftPost"]
+mesh = SubResource("1")
+surface_material_override/0 = SubResource("5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftPost"]
+shape = SubResource("2")
+
+[node name="RightPost" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.0, 0)
+
+[node name="MeshVisual" type="MeshInstance3D" parent="RightPost"]
+mesh = SubResource("1")
+surface_material_override/0 = SubResource("5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightPost"]
+shape = SubResource("2")
+
+[node name="Crossbar" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+
+[node name="MeshVisual" type="MeshInstance3D" parent="Crossbar"]
+mesh = SubResource("3")
+surface_material_override/0 = SubResource("5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crossbar"]
+shape = SubResource("4")
+
+[node name="NetBackdrop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -0.3)
+mesh = SubResource("6")
+surface_material_override/0 = SubResource("7")
+
+[node name="GoalSensor" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+script = ExtResource("1")
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GoalSensor"]
+shape = SubResource("8")
